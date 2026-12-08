@@ -26,6 +26,11 @@ on:
         description: The path to the project file.
         required: true
         type: string
+      prerequisite-projects:
+        description: Newline-separated paths to prerequisite package projects.
+        required: false
+        default: ""
+        type: string
       dotnet-version:
         description: The version of the .NET SDK to use.
         required: true
@@ -79,7 +84,18 @@ jobs:
 
       - name: Run the unit tests
         run: dotnet test ${{ inputs.solutionfile-path }}
-        
+
+      - name: Create prerequisite packages
+        if: ${{ inputs.prerequisite-projects != '' }}
+        env:
+          PREREQUISITE_PROJECTS: ${{ inputs.prerequisite-projects }}
+          VERSION_SUFFIX: ${{ steps.version-suffix.outputs.version-suffix-string }}
+        run: |
+          while IFS= read -r project; do
+            [ -z "$project" ] && continue
+            dotnet pack --version-suffix "$VERSION_SUFFIX" -c Release "$project" -o packages
+          done <<< "$PREREQUISITE_PROJECTS"
+
       - name: Create a Package
         run: dotnet pack --version-suffix ${{ steps.version-suffix.outputs.version-suffix-string }} -c Release ${{ inputs.projectfile-path }} -o packages
         
