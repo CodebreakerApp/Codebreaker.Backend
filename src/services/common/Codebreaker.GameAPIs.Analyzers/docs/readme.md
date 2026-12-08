@@ -3,6 +3,8 @@
 This library contains game move analyzers for the Codebreaker app. Reference this library when creating a Codebreaker service.
 See https://github.com/codebreakerapp for more information on the complete solution.
 
+Version 4 supports .NET 10 and .NET 11.
+
 See [Codebreakerlight](https://github.com/codebreakerapp/codebreakerlight) for a simple version of the Codebreaker solution with a Wiki to create your own Codebreaker service.
 
 ## Types available in this package
